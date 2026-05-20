@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday 🩷</title>
+
+<style>
+
+/* RESET */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(-45deg,#1a001f,#3b001f,#ff1493,#ff69b4);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  position:relative;
+}
+
+/* BACKGROUND */
+
+@keyframes bg{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* STARS */
+
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-image:
+  radial-gradient(white 1px, transparent 1px);
+  background-size:50px 50px;
+  opacity:0.3;
+  animation:stars 15s linear infinite;
+}
+
+@keyframes stars{
+  from{
+    transform:translateY(0);
+  }
+  to{
+    transform:translateY(100px);
+  }
+}
+
+/* HEARTS */
+
+.hearts span{
+  position:absolute;
+  bottom:-50px;
+  font-size:22px;
+  animation:love 10s linear infinite;
+}
+
+.hearts span:nth-child(1){
+  left:10%;
+  animation-delay:0s;
+}
+
+.hearts span:nth-child(2){
+  left:30%;
+  animation-delay:3s;
+}
+
+.hearts span:nth-child(3){
+  left:70%;
+  animation-delay:5s;
+}
+
+.hearts span:nth-child(4){
+  left:90%;
+  animation-delay:7s;
+}
+
+@keyframes love{
+  from{
+    transform:translateY(0);
+    opacity:0;
+  }
+  to{
+    transform:translateY(-110vh);
+    opacity:1;
+  }
+}
+
+/* CARD */
+
+.card{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:370px;
+  padding:30px;
+  border-radius:30px;
+  text-align:center;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 0 30px rgba(255,20,147,0.5);
+  animation:muncul 1.2s ease;
+}
+
+/* CARD ANIMATION */
+
+@keyframes muncul{
+  from{
+    opacity:0;
+    transform:translateY(40px) scale(0.8);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* TITLE */
+
+h1{
+  color:#ff69b4;
+  font-size:34px;
+  margin-bottom:10px;
+  text-shadow:0 0 15px #ff1493;
+}
+
+/* NAME */
+
+.nama{
+  color:#ff69b4;
+  margin-bottom:15px;
+  font-size:22px;
+  font-weight:bold;
+  text-shadow:
+  0 0 5px #ff69b4,
+  0 0 10px #ff1493,
+  0 0 20px #ff1493,
+  0 0 40px #ff69b4;
+  
+  animation:glow 2s ease-in-out infinite alternate;
+}
+
+/* ANIMASI GLOW */
+
+@keyframes glow{
+  from{
+    text-shadow:
+    0 0 5px #ff69b4,
+    0 0 10px #ff1493;
+  }
+
+  to{
+    text-shadow:
+    0 0 10px #ff69b4,
+    0 0 20px #ff69b4,
+    0 0 40px #ff1493,
+    0 0 60px #ff1493;
+  }
+}
+
+/* PHOTO */
+
+.foto{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #ff69b4;
+  box-shadow:0 0 25px #ff1493;
+  margin-bottom:20px;
+}
+
+/* TEXT */
+
+#typing{
+  color:white;
+  font-size:18px;
+  line-height:1.7;
+  min-height:70px;
+}
+
+/* BUTTON */
+
+button{
+  margin-top:20px;
+  padding:13px 28px;
+  border:none;
+  border-radius:40px;
+  background:#ff1493;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 15px rgba(255,20,147,0.5);
+}
+
+button:hover{
+  transform:scale(1.08);
+  background:#ff69b4;
+}
+
+/* CLOCK */
+
+#jam{
+  color:#ff69b4;
+  margin-top:15px;
+  font-size:18px;
+}
+
+/* INSTAGRAM */
+
+.instagram{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+.music{
+  width:38px;
+  position:absolute;
+  top:12px;
+  right:12px;
+  cursor:pointer;
+  transition:0.3s;
+  z-index:10;
+}
+
+
+.instagram a{
+  text-decoration:none;
+  color:white;
+  font-size:13px;
+  text-align:center;
+}
+
+.instagram p{
+  margin-top:5px;
+}
+
+.ig{
+  width:50px;
+  height:50px;
+  border-radius:15px;
+  transition:0.3s;
+  box-shadow:0 0 15px #ff1493;
+}
+
+.ig:hover{
+  transform:scale(1.15);
+}
+
+/* FOOTER */
+
+small{
+  display:block;
+  margin-top:20px;
+  color:#ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="hearts">
+  <span>🩷</span>
+  <span>✨</span>
+  <span>🩷</span>
+  <span>✨</span>
+</div>
+
+<div class="card">
+
+<h1>Happy Birthday 🩵</h1>
+
+<h2 class="nama">UNTUK QALBI 🩵</h2>
+
+<img
+src="https://i.imgur.com/EXdS1bM.jpeg"
+class="foto">
+
+<p id="typing"></p>
+
+<button onclick="wa()">
+  ucapkan terima kasih kepada aidil ganteng
+</button>
+<br><br>
+<img
+src="https://cdn-icons-png.flaticon.com/512/727/727240.png"
+class="music"
+onclick="playMusic()">
+
+<h3 id="jam"></h3>
+
+<!-- INSTAGRAM -->
+
+<div class="instagram">
+
+<a href="https://www.instagram.com/photograph_291125?igsh=cDY0eGM3aGo4NTYw" target="_blank">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+class="ig">
+
+<p>Akun Bersama 🩵</p>
+
+</a>
+
+<a href="https://www.instagram.com/qalllll_bi021?igsh=MWgxZTc1YWRnanl4ag==" target="_blank">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+class="ig">
+
+<p>Akun Kamu ✨</p>
+
+</a>
+
+<a href="https://www.instagram.com/pak_bantung03?igsh=MWtoanI1NHVlMGFyZA==" target="_blank">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+class="ig">
+
+<p>Akun Aku 🥰</p>
+
+</a>
+
+</div>
+
+<small>
+Made with 🩵 by aidil
+</small>
+
+</div>
+<audio id="lagu">
+<source src="https://files.catbox.moe/5ufawx.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  
+  
+function playMusic(){
+
+document.getElementById("lagu").play();
+
+}
+/* TYPING EFFECT */
+
+const text =
+"Selamat ulang tahun sayangku 🩵 Semoga selalu sehat, bahagia, panjang umur, dan semua impianta tercapai 🌷";
+
+let i = 0;
+
+function ketik(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(ketik,70);
+
+}
+
+}
+
+ketik();
+
+/* WHATSAPP BUTTON */
+
+function wa(){
+
+const pesan =
+"Terima kasih sayang 🩵🌷";
+
+window.location.href =
+"https://wa.me/6285315446411?text=" +
+encodeURIComponent(pesan);
+
+}
+
+/* CLOCK */
+
+function updateJam(){
+
+const now = new Date();
+
+document.getElementById("jam").innerHTML =
+now.toLocaleTimeString("id-ID");
+
+}
+
+setInterval(updateJam,1000);
+
+</script>
+
+</body>
+</html>
